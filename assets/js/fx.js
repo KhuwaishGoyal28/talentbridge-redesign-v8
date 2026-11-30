@@ -1,4 +1,4 @@
-/* Hunt Global — shared particle engine for every sub page.
+/* Talentbridge — shared particle engine for every sub page.
    One swarm per page hero; it can morph between any of the brand shapes. */
 import * as THREE from 'https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js';
 

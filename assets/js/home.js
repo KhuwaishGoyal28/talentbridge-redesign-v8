@@ -1,4 +1,4 @@
-/* Hunt Global — Sample 8 · The Globe Journey
+/* Talentbridge — Sample 8 · The Globe Journey
    One real Earth carries the whole story. Every scroll step is a stop on the
    globe: it turns, flies and changes look to match the content, while real
    photos and city footage move behind and beside it like a film. */

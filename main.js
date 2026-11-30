@@ -1,15 +1,15 @@
-/* Hunt Global — Sample 6 · The Journey
+/* Talentbridge — Sample 6 · The Journey
    One continuous camera flight. Every chapter is a station on the same route,
    joined by gates; one particle swarm becomes each part of the story. */
 import * as THREE from 'https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js';
 const gsap = window.gsap, ST = window.ScrollTrigger; gsap.registerPlugin(ST);
 
-/* ===================== DATA (huntglobal.co) ===================== */
+/* ===================== DATA (talentbridge.co) ===================== */
 const COMPANIES = [
   { id: 'biltflow', name: 'Biltflow', cat: 'Construction Intelligence', logo: 'assets/biltflow.svg', tint: 'var(--t-sand)', desc: 'The AI operating system for construction — BiltFlow OS™ connects every team, document, estimate, and supplier into one intelligent agentic workflow, from site discovery to project closeout.', site: 'https://biltflow.com/', page: '/portfolio/biltflow/', meta: ['BiltFlow OS™', 'Agentic workflow'] },
   { id: 'replaice', name: 'Replaice Technologies', cat: 'Technology and Engineering', logo: 'assets/replaice.png', tint: 'var(--t-sky)', desc: 'Autonomous AI Agents for enterprise growth — agentic CRM/ERP/HRMS/DMS systems, enterprise RAG (eRAG), AI Agent Workspace, LLM gateway.', site: 'https://replaice.ai/', page: '/portfolio/replaice-technologies/', meta: ['eRAG', 'AI Agent Workspace', 'LLM gateway'] },
   { id: 'huntjobs', name: 'HuntJobs', cat: 'AI · Talent Marketplace', logo: 'assets/huntjobs.webp', tint: 'var(--t-lav)', desc: 'Your next opportunity, delivered in a heartbeat. An AI-powered jobs marketplace matching professionals with employers globally. Mobile apps available on the App Store and Google Play; used by candidates hired at major global companies.', site: 'https://huntjobs.ai/', page: '/portfolio/huntjobs/', meta: ['App Store', 'Google Play'] },
-  { id: 'northstar', name: 'Northstar', full: 'Northstar Humanoids and Robotics', cat: 'Humanoids · Robotics', logo: null, wordmark: 'NORTHSTAR', tint: 'var(--t-gold)', desc: 'Humanoids for industry. Northstar builds humanoid robotics and operational intelligence for industrial environments, operating from Singapore, Bangalore and San Francisco — orchestrated and governed from Singapore.', site: null, page: '/portfolio/northstar/', meta: ['Singapore', 'Bangalore', 'San Francisco'] },
+  { id: 'skyforge', name: 'Skyforge', full: 'Skyforge Humanoids and Robotics', cat: 'Humanoids · Robotics', logo: null, wordmark: 'SKYFORGE', tint: 'var(--t-gold)', desc: 'Humanoids for industry. Skyforge builds humanoid robotics and operational intelligence for industrial environments, operating from Singapore, Bangalore and San Francisco — orchestrated and governed from Singapore.', site: null, page: '/portfolio/skyforge/', meta: ['Singapore', 'Bangalore', 'San Francisco'] },
   { id: 'tribe', name: 'Tribe', cat: 'Property and Lifestyle Technology', logo: 'assets/tribe.svg', tint: 'var(--t-sage)', desc: 'The AI-powered operating and lifestyle platform for modern rental communities - connecting leasing, residents, property teams and neighbourhood services through one intelligent experience.', site: null, page: '/portfolio/tribe/', meta: ['Rental communities'] }
 ];
 const PRACTICES = [
@@ -76,7 +76,7 @@ $('#prCaps').outerHTML = PRACTICES.map((p, i) => `
     <a class="cap-link" href="/practice/${['investment', 'venture-building', 'technology-engineering', 'construction-intelligence'][i]}/">Explore the practice <span>→</span></a>
   </article>`).join('');
 /* every chapter links into its own sub page */
-const CAP_LINKS = { 1: ['/about/', 'About Hunt Global'], 2: ['/about/approach/', 'Our approach'], 12: ['/about/vision-values/', 'Vision & values'], 13: ['/regions/', 'Global presence'], 14: ['/about/why-singapore/', 'Why Singapore'], 15: ['/about/#governance', 'Governance'] };
+const CAP_LINKS = { 1: ['/about/', 'About Talentbridge'], 2: ['/about/approach/', 'Our approach'], 12: ['/about/vision-values/', 'Vision & values'], 13: ['/regions/', 'Global presence'], 14: ['/about/why-singapore/', 'Why Singapore'], 15: ['/about/#governance', 'Governance'] };
 Object.entries(CAP_LINKS).forEach(([k, [h, l]]) => { const c = document.querySelector(`.cap[data-step="${k}"]`); if (c) c.insertAdjacentHTML('beforeend', `<a class="cap-link" href="${h}">${l} <span>→</span></a>`); });
 $('#cities').innerHTML = CITIES.map((c, i) => `<li data-c="${i}"><span class="cn">${c.name}</span><span class="tg">${c.tag}</span><span class="tm">--:--:--</span></li>`).join('');
 const caps = []; $$('.cap').forEach(c => caps[+c.dataset.step] = c);
@@ -376,8 +376,8 @@ $('#caseNext').onclick = () => { caseI = (caseI + 1) % 5; fillCase(); };
 addEventListener('keydown', e => { if (!caseEl.classList.contains('open')) { if (e.key === 'Escape') setIndex(false); return; } if (e.key === 'Escape') closeCase(); if (e.key === 'ArrowRight') $('#caseNext').click(); if (e.key === 'ArrowLeft') $('#casePrev').click(); });
 
 /* ===================== FORMS ===================== */
-$('#form').addEventListener('submit', e => { e.preventDefault(); const f = new FormData(e.target); const sub = `${f.get('topic')} — ${f.get('company') || f.get('name')}`; const body = `Name: ${f.get('name')}\nEmail: ${f.get('email')}\nCompany: ${f.get('company') || '-'}\nEnquiry: ${f.get('topic')}\n\n${f.get('message')}`; location.href = `mailto:hello@huntglobal.co?subject=${encodeURIComponent(sub)}&body=${encodeURIComponent(body)}`; $('#note').textContent = 'Your email app should now be open with the enquiry ready to send.'; });
-$('#news').addEventListener('submit', e => { e.preventDefault(); location.href = `mailto:hello@huntglobal.co?subject=${encodeURIComponent('Newsletter subscription')}&body=${encodeURIComponent('Please subscribe: ' + $('#nEmail').value)}`; toast('Opening your email app…'); });
+$('#form').addEventListener('submit', e => { e.preventDefault(); const f = new FormData(e.target); const sub = `${f.get('topic')} — ${f.get('company') || f.get('name')}`; const body = `Name: ${f.get('name')}\nEmail: ${f.get('email')}\nCompany: ${f.get('company') || '-'}\nEnquiry: ${f.get('topic')}\n\n${f.get('message')}`; location.href = `mailto:hello@talentbridge.co?subject=${encodeURIComponent(sub)}&body=${encodeURIComponent(body)}`; $('#note').textContent = 'Your email app should now be open with the enquiry ready to send.'; });
+$('#news').addEventListener('submit', e => { e.preventDefault(); location.href = `mailto:hello@talentbridge.co?subject=${encodeURIComponent('Newsletter subscription')}&body=${encodeURIComponent('Please subscribe: ' + $('#nEmail').value)}`; toast('Opening your email app…'); });
 
 /* ===================== BOOT ===================== */
 let booted = false;

@@ -1,4 +1,4 @@
-/* Hunt Global — Sample 7 · shared behaviour for every sub page */
+/* Talentbridge — Sample 7 · shared behaviour for every sub page */
 import { mount } from './fx.js';
 const gsap = window.gsap, ST = window.ScrollTrigger; gsap.registerPlugin(ST);
 const $ = (s, e = document) => e.querySelector(s), $$ = (s, e = document) => [...e.querySelectorAll(s)];
@@ -245,7 +245,7 @@ $$('form[data-mail]').forEach(f => f.addEventListener('submit', e => {
   const d = Object.fromEntries(new FormData(f));
   const subject = `${d.enquiry || 'Enquiry'} — ${d.name || ''}`.trim();
   const body = Object.entries(d).filter(([k, v]) => v && k !== 'message').map(([k, v]) => `${k[0].toUpperCase() + k.slice(1)}: ${v}`).join('\n') + `\n\n${d.message || ''}`;
-  location.href = `mailto:hello@huntglobal.co?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+  location.href = `mailto:hello@talentbridge.co?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
   toast('Opening your email app…');
 }));
 $$('form.news').forEach(f => f.addEventListener('submit', e => { e.preventDefault(); toast('Thanks — you are on the list.'); f.reset(); }));
